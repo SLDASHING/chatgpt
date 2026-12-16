@@ -2,7 +2,7 @@
 Updated: 2026-12-15. Canonical repository: https://github.com/SLDASHING/chatgpt (main). GitHub Pages: https://sldashing.github.io/chatgpt/
 
 ## Owner's enduring objective
-Develop a single, continuously growing radiography learning platform covering every university course and eventually a cumulative board-preparation examination. Existing independent examination modules must remain operational, with separate course/category selection, independent settings, chapter/topic selectors, color-coded comprehensive study guides, question banks, practice and exam simulation, grading, feedback, review of every missed question and missed-only retakes. No new materials should overwrite existing exams. Future course content should be appended as separate modules or datasets and surfaced in one central dashboard.
+Develop a single, continuously growing program-wide RAD / Radiography learning platform covering ALL radiography university courses (not only Patient Care), including future positioning, anatomy, radiation physics, radiation protection, image production, pathology, procedures and clinical courses as materials arrive, and eventually a cumulative board-preparation examination. Existing independent examination modules must remain operational, with separate course/category selection, independent settings, chapter/topic selectors, color-coded comprehensive study guides, question banks, practice and exam simulation, grading, feedback, review of every missed question and missed-only retakes. No new materials should overwrite existing exams. Future course content should be appended as separate modules or datasets and surfaced in one central dashboard.
 
 ## Existing published pages
 - Patient Care Final: patient-care-final-exam.html — 396 question records at last code inspection, 16 chapter study guide, Jeopardy review, exam setup, missed-only retake, color-coded guide and detailed feedback presentation.
@@ -48,3 +48,6 @@ Every chapter has substantial definitions, concepts, clinical significance, sour
 - Exact current inventory of all repository files and all uploaded course files NOT yet audited.
 - Live browser functional tests NOT yet performed in this handoff.
 - Next: inventory repository and build additive central hub with existing exams as category links, then gradually move to data-driven registry without breaking URLs; continue content QA.
+
+## Owner clarification — 2026-12-15
+The expansion explicitly applies to **every RAD / Radiography course**, not merely Patient Care. Patient Care is one existing module, not the parent course. All new course materials should have independent course/category selection, question bank, study guide, exam settings and progress, while contributing validated content to an eventual cumulative radiography board-prep exam.
