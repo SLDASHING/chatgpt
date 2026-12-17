@@ -43,7 +43,7 @@ function expandedTeaching(item){
  const generic=/This is a terminology recognition question; review the chapter's clinical examples for application\.|This item assesses a distinct .*?; review its source chapter and positioning criteria\./gi;
  const cleaned=raw.replace(generic,'').trim();
  const correct=correctText(item);
- const definitions=(DEFINITIONS[item.chapter]||'').split('\\n').map(x=>x.split('|')).filter(x=>x.length===2);
+ const definitions=(DEFINITIONS[item.chapter]||'').split(String.fromCharCode(10)).map(x=>x.split('|')).filter(x=>x.length===2);
  const match=definitions.find(x=>x[0].toLowerCase()===correct.toLowerCase());
  const related=definitions.filter(x=>x[0].toLowerCase()!==correct.toLowerCase()&&item.shown.some(o=>String(o.s).toLowerCase()===x[0].toLowerCase())).slice(0,3);
  const meaning=match?match[1]:'';
