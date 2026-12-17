@@ -38,13 +38,26 @@ function explainOption(item,opt){
  if(item.type==='multi')return 'Check this statement against every required part of the question; more than one response may apply.';
  return 'This option is not the keyed response to the specific question. Compare its meaning with the correct term and the chapter definitions.'
 }
+function expandedTeaching(item){
+ const raw=String(item.teaching||'');
+ const generic=/This is a terminology recognition question; review the chapter's clinical examples for application\.|This item assesses a distinct .*?; review its source chapter and positioning criteria\./gi;
+ const cleaned=raw.replace(generic,'').trim();
+ const correct=correctText(item);
+ const definitions=(DEFINITIONS[item.chapter]||'').split('\\n').map(x=>x.split('|')).filter(x=>x.length===2);
+ const match=definitions.find(x=>x[0].toLowerCase()===correct.toLowerCase());
+ const related=definitions.filter(x=>x[0].toLowerCase()!==correct.toLowerCase()&&item.shown.some(o=>String(o.s).toLowerCase()===x[0].toLowerCase())).slice(0,3);
+ const meaning=match?match[1]:'';
+ const contrast=related.length?'Contrast with '+related.map(x=>x[0]+': '+x[1]).join(' '):'Identify what the question specifically asks and distinguish the correct concept from the alternative choices using the definitions below.';
+ const context=(LESSONS[item.chapter]||[]).find(v=>{const words=(item.q+' '+correct).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>5);return words.some(w=>v.toLowerCase().includes(w))})||'';
+ return [cleaned,meaning&& !cleaned.toLowerCase().includes(meaning.toLowerCase())?meaning:'',contrast,context?'Chapter connection: '+context:''].filter(Boolean).join(' ');
+}
 function feedback(item,ans){
  const good=equal(item,ans),guide=GUIDE.find(g=>g.chapter===item.chapter),defs=relevantDefinitions(item);
  const lesson=(LESSONS[item.chapter]||[]).find(v=>{let words=(item.q+' '+correctText(item)).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>5);return words.some(w=>v.toLowerCase().includes(w))});
  return `<div class="feedback detailed-feedback">
  <strong class="${good?'correct-text':'wrong-text'}">${good?'Correct answer':'Incorrect answer'}</strong>
  <div class="answer-comparison"><p><strong>Your answer:</strong> ${safe(answerText(item,ans))}</p><p><strong>Correct answer:</strong> ${safe(correctText(item))}</p></div>
- <h3>Why this answer is correct</h3><p class="rationale">${safe(item.teaching)}</p>
+ <h3>Why this answer is correct</h3><p class="rationale">${safe(expandedTeaching(item))}</p>
  ${defs.length?`<h3>Key terms explained</h3><div class="explain-grid">${defs.map(d=>`<div class="explain-term"><strong>${safe(d.term)}</strong><p>${safe(d.meaning)}</p></div>`).join('')}</div>`:''}
  <h3>Why the other choices differ</h3><ul class="distractor-list">${item.shown.map((opt,i)=>`<li><strong>${safe(opt.s)}</strong><p>${safe(explainOption(item,opt))}</p></li>`).join('')}</ul>
  ${lesson?`<h3>Related chapter lesson</h3><p class="lesson-context">${safe(lesson)}</p>`:''}
